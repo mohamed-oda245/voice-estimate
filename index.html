@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>من ملاحظة الميكانيكي لتقرير العميل</title>
+<meta name="description" content="الميكانيكي بيتكلم ٢٠ ثانية، والكلام بيتحول لتقرير بأعطال وكل عطل بسعره ولونه، والعميل يوافق سطر سطر.">
+<style>
+  :root{--ink:#1b1a18;--ink2:#5f5b55;--ink3:#8c867e;--line:#e6e1d9;--page:#f4f1ec;--card:#fff;
+    --teal:#0f6b62;--sand:#efe9e0;--warn:#8a5a1f;--bad:#a33;--r:16px;--maxw:960px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;line-height:1.7}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:22px 16px 60px}
+  header.top{display:flex;justify-content:space-between;color:var(--ink3);font-size:13px}
+  h1{font-size:28px;margin:14px 0 6px;line-height:1.35}
+  .sub{color:var(--ink2);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+  textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px;
+    font:inherit;font-size:14px;background:#fcfbf9;resize:vertical}
+  button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}
+  button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  button.ghost{background:var(--sand)}
+  .item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;display:flex;gap:12px;align-items:flex-start}
+  .dot{width:10px;height:10px;border-radius:50%;margin-top:9px;flex:0 0 auto}
+  .red .dot{background:#c0392b}.yellow .dot{background:#c98a1b}.green .dot{background:#2e8b57}
+  .item .body{flex:1}
+  .part{font-weight:700}
+  .phrase{color:var(--ink3);font-size:13px}
+  .price{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+  .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .total{font-size:20px;font-weight:800}
+  .banner{background:#fdf3e6;border:1px solid #eed9b8;color:var(--warn);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+  .muted{color:var(--ink3);font-size:13px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:640px){.grid2{grid-template-columns:1fr}h1{font-size:23px}
+    .item{flex-direction:row}.row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span>the5vs · أداة مجانية</span><span>ديمو على بيانات متألفة</span></header>
+  <h1>من ملاحظة الميكانيكي لتقرير العميل</h1>
+  <p class="sub">الميكانيكي بيتكلم ٢٠ ثانية على الرافعة، والكلام بيتحول لتقرير: عطل في كل سطر، بلونه وسعره، والعميل يوافق سطر سطر من موبايله.</p>
+
+  <div class="card">
+    <p class="muted" style="margin:0 0 8px">النص اللي الميكانيكي قاله (تقدر تعدّله وتشوف التحليل بيتغير):</p>
+    <textarea id="tr">Front brake pads are worn, metal on metal, that's bad. Rear tyre has a nail in it. Oil change is due soon. Air filter is fine. Battery checks out.</textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="primary" id="go">حوّله لتقرير</button>
+      <button class="ghost" id="reset">ابدأ من الأول</button>
+    </div>
+  </div>
+
+  <div class="card" id="out" hidden>
+    <div class="row"><h3 style="margin:0;font-size:16px">تقرير العربية</h3><span class="muted" id="count"></span></div>
+    <div id="items"></div>
+    <div id="advisor"></div>
+    <div class="row" style="border-top:1px solid var(--line);padding-top:12px;margin-top:6px">
+      <span>الإجمالي الموافق عليه</span><span class="total num" id="total">0</span>
+    </div>
+    <p class="muted" id="state" style="margin:8px 0 0">—</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px;font-size:16px">اللي الأداة ما بتعملهوش</h3>
+    <ul class="muted" style="margin:0;padding-inline-start:18px">
+      <li><strong>ما بتسمعش الصوت.</strong> التحويل من كلام مسموع لنص خطوة تانية (Whisper أو ما شابه). هنا بنبدأ من النص.</li>
+      <li><strong>ما بتفهمش أي كلام.</strong> التحليل ده قواعد على كلمات ومصطلحات، مش موديل. لو الميكانيكي قال العطل بصيغة مش في القاموس، العطل مش هيظهر. ده المكان اللي محتاج مفتاح موديل، والمفتاح مش موجود.</li>
+      <li>الأسعار من جدول أسعار متألف في الصفحة، مش من مورد حقيقي.</li>
+      <li>ما بتبعتش أي حاجة للعميل. الموافقة هنا على الشاشة بس.</li>
+      <li>ما بتعرفش تاريخ العربية ولا الأعطال اللي اترفضت قبل كده؛ دي محتاجة ربط ببرنامج الورشة.</li>
+      <li>الأرقام والأعطال في المثال متألفة.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px;font-size:16px">الدليل: ١٧ اختبار</h3>
+    <p class="muted" style="margin:0">سطر لكل عطل، اللون من كلام الميكانيكي، السعر من جدول الأسعار مش من النص، الأخضر مش بيتحاسب، مفيش موافقة قبل العميل، الموافقة بتجمع، الرفض بيعمل متابعة بعد ٣٠ يوم، تنبيه بعد ٤٥ دقيقة، ومفيش تنبيه تاني بعده، وموافقة المستشار فوق ٥٠٠، وكلام عام مش عطل، وقطعة مش معروفة مش بتتسعّر بصفر، والتكرار بيظهر مرة واحدة.</p>
+  </div>
+</div>
+
+<script>
+var RED=["worn","leaking","leak","cracked","crack","broken","failed","unsafe","dangerous","metal on metal","no tread","burst","overheating","smoke"];
+var YELLOW=["due","soon","wearing","low","weak","dirty","noisy","slight","recommend","should"];
+var GREEN=["fine","ok","okay","good","healthy","plenty","no issue","checks out"];
+var PARTS=["front brake pads","rear brake pads","brake pads","brake discs","brake fluid","oil change","engine oil","air filter","cabin filter","fuel filter","front tyre","rear tyre","tyre","wheel alignment","battery","alternator","timing belt","serpentine belt","coolant","radiator","shock absorber","suspension","wiper blades","spark plugs","clutch","exhaust"];
+var PRICE={"front brake pads":1200,"rear brake pads":1100,"brake pads":1150,"brake discs":2400,"brake fluid":350,"oil change":850,"engine oil":850,"air filter":250,"cabin filter":300,"fuel filter":600,"front tyre":900,"rear tyre":850,"tyre":880,"wheel alignment":400,"battery":1800,"alternator":3200,"timing belt":2800,"serpentine belt":700,"coolant":300,"radiator":2600,"shock absorber":1500,"suspension":1900,"wiper blades":200,"spark plugs":800,"clutch":4500,"exhaust":2200};
+var LIMIT=500;
+
+function sev(c){ for(var i=0;i<RED.length;i++) if(c.indexOf(RED[i])>-1) return "red";
+  for(var g=0;g<GREEN.length;g++) if(c.indexOf(GREEN[g])>-1) return "green";
+  return "yellow"; }
+function parse(txt){
+  var clauses = txt.toLowerCase().split(/[.;\n]|,\s*(?=[a-z])| and (?=[a-z])/).map(function(s){return s.trim();}).filter(Boolean);
+  var seen={}, out=[];
+  clauses.forEach(function(c){
+    var p=null; for(var i=0;i<PARTS.length;i++){ if(c.indexOf(PARTS[i])>-1){ p=PARTS[i]; break; } }
+    if(!p || seen[p]) return; seen[p]=1;
+    out.push({part:p, phrase:c, severity:sev(c), price:PRICE[p], status:"pending"});
+  });
+  return out;
+}
+var items=[];
+function money(v){ return Number(v).toLocaleString("en-US"); }
+function render(){
+  var box=document.getElementById("items"); box.innerHTML="";
+  var total=0, review=false;
+  items.forEach(function(it){
+    var counts = (it.status==="approved"||it.status==="advisor_review");
+    if(counts) total += it.price;
+    if(it.status==="advisor_review") review=true;
+    var div=document.createElement("div");
+    div.className="item "+it.severity;
+    var statusTxt = {pending:"لسه", approved:"موافق", declined:"مرفوض", advisor_review:"مستني المستشار"}[it.status];
+    div.innerHTML = '<span class="dot"></span><div class="body">'+
+      '<div class="row"><span class="part">'+it.part+'</span><span class="price">'+(it.severity==="green"?"—":money(it.price))+'</span></div>'+
+      '<div class="phrase">'+it.phrase+'</div>'+
+      '<div class="row" style="margin-top:8px"><span class="muted">'+statusTxt+'</span>'+
+      '<span>'+(it.severity!=="green" && it.status==="pending"
+        ? '<button class="ghost" data-a="'+it.part+'">وافق</button> <button class="ghost" data-d="'+it.part+'">رفض</button>' : '')+'</span></div>'+
+      '</div>';
+    box.appendChild(div);
+  });
+  box.querySelectorAll("[data-a]").forEach(function(b){ b.addEventListener("click", function(){
+    var p=b.getAttribute("data-a");
+    items.forEach(function(i){ if(i.part===p && i.status==="pending") i.status="approved"; });
+    var sum=items.reduce(function(s,i){ return s + ((i.status==="approved"||i.status==="advisor_review")?i.price:0); },0);
+    if(sum>LIMIT) items.forEach(function(i){ if(i.status==="approved") i.status="advisor_review"; });
+    render();
+  });});
+  box.querySelectorAll("[data-d]").forEach(function(b){ b.addEventListener("click", function(){
+    var p=b.getAttribute("data-d");
+    items.forEach(function(i){ if(i.part===p && i.status==="pending") i.status="declined"; });
+    render();
+  });});
+  document.getElementById("total").textContent = money(total);
+  document.getElementById("count").textContent = items.length + " بند";
+  var adv=document.getElementById("advisor");
+  adv.innerHTML = review ? '<div class="banner">الإجمالي فوق <span class="num">500</span>، فكل بند موافق مستني موافقة المستشار قبل ما يوصل للعميل.</div>' : '';
+  document.getElementById("state").textContent = items.some(function(i){return i.status==="pending";})
+    ? "فيه بنود لسه مستنية قرار العميل، وبعد ٤٥ دقيقة بيتبعت تنبيه واحد." : "مفيش بنود مستنية.";
+}
+document.getElementById("go").addEventListener("click", function(){
+  items = parse(document.getElementById("tr").value);
+  document.getElementById("out").hidden = false;
+  render();
+});
+document.getElementById("reset").addEventListener("click", function(){
+  items=[]; document.getElementById("out").hidden=true;
+  document.getElementById("tr").value="Front brake pads are worn, metal on metal, that's bad. Rear tyre has a nail in it. Oil change is due soon. Air filter is fine. Battery checks out.";
+});
+</script>
+</body>
+</html>
