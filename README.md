@@ -35,3 +35,7 @@ python3 -m unittest test_parser -v     # 17 tests, all passing
 - Prices come from an invented price book, not from a supplier.
 - It sends nothing to the customer; approval here is on screen.
 - It has no vehicle history, so "declined in March, now leaking" is out of reach without the workshop's system.
+
+## Licence
+
+MIT, Copyright (c) 2026 Mohamed Ouda. See `LICENSE`.
