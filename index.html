@@ -6,7 +6,7 @@
 <title>من ملاحظة الميكانيكي لتقرير العميل</title>
 <meta name="description" content="الميكانيكي بيتكلم ٢٠ ثانية، والكلام بيتحول لتقرير بأعطال وكل عطل بسعره ولونه، والعميل يوافق سطر سطر.">
 <style>
-  :root{--ink:#1b1a18;--ink2:#5f5b55;--ink3:#8c867e;--line:#e6e1d9;--page:#f4f1ec;--card:#fff;
+  :root{--ink:#1b1a18;--ink2:#5f5b55;--ink3:#6f6a63;--line:#e6e1d9;--page:#f6f6f5;--card:#fff;
     --teal:#0f6b62;--sand:#efe9e0;--warn:#8a5a1f;--bad:#a33;--r:16px;--maxw:960px}
   *{box-sizing:border-box}
   body{margin:0;background:var(--page);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;line-height:1.7}
@@ -32,20 +32,21 @@
   .total{font-size:20px;font-weight:800}
   .banner{background:#fdf3e6;border:1px solid #eed9b8;color:var(--warn);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
   .muted{color:var(--ink3);font-size:13px}
+  .card p{max-width:72ch}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media (max-width:640px){.grid2{grid-template-columns:1fr}h1{font-size:23px}
     .item{flex-direction:row}.row{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
   <header class="top"><span>the5vs · أداة مجانية</span><span>ديمو على بيانات متألفة</span></header>
   <h1>من ملاحظة الميكانيكي لتقرير العميل</h1>
   <p class="sub">الميكانيكي بيتكلم ٢٠ ثانية على الرافعة، والكلام بيتحول لتقرير: عطل في كل سطر، بلونه وسعره، والعميل يوافق سطر سطر من موبايله.</p>
 
   <div class="card">
     <p class="muted" style="margin:0 0 8px">النص اللي الميكانيكي قاله (تقدر تعدّله وتشوف التحليل بيتغير):</p>
-    <textarea id="tr">Front brake pads are worn, metal on metal, that's bad. Rear tyre has a nail in it. Oil change is due soon. Air filter is fine. Battery checks out.</textarea>
+    <textarea id="tr" aria-label="ملاحظة الميكانيكي">Front brake pads are worn, metal on metal, that's bad. Rear tyre has a nail in it. Oil change is due soon. Air filter is fine. Battery checks out.</textarea>
     <div class="row" style="margin-top:10px">
       <button class="primary" id="go">حوّله لتقرير</button>
       <button class="ghost" id="reset">ابدأ من الأول</button>
@@ -53,7 +54,7 @@
   </div>
 
   <div class="card" id="out" hidden>
-    <div class="row"><h3 style="margin:0;font-size:16px">تقرير العربية</h3><span class="muted" id="count"></span></div>
+    <div class="row"><h2 style="margin:0;font-size:16px">تقرير العربية</h2><span class="muted" id="count"></span></div>
     <div id="items"></div>
     <div id="advisor"></div>
     <div class="row" style="border-top:1px solid var(--line);padding-top:12px;margin-top:6px">
@@ -63,7 +64,7 @@
   </div>
 
   <div class="card">
-    <h3 style="margin:0 0 8px;font-size:16px">اللي الأداة ما بتعملهوش</h3>
+    <h2 style="margin:0 0 8px;font-size:16px">اللي الأداة ما بتعملهوش</h2>
     <ul class="muted" style="margin:0;padding-inline-start:18px">
       <li><strong>ما بتسمعش الصوت.</strong> التحويل من كلام مسموع لنص خطوة تانية (Whisper أو ما شابه). هنا بنبدأ من النص.</li>
       <li><strong>ما بتفهمش أي كلام.</strong> التحليل ده قواعد على كلمات ومصطلحات، مش موديل. لو الميكانيكي قال العطل بصيغة مش في القاموس، العطل مش هيظهر. ده المكان اللي محتاج مفتاح موديل، والمفتاح مش موجود.</li>
@@ -75,10 +76,10 @@
   </div>
 
   <div class="card">
-    <h3 style="margin:0 0 8px;font-size:16px">الدليل: ١٧ اختبار</h3>
+    <h2 style="margin:0 0 8px;font-size:16px">الدليل: ١٧ اختبار</h2>
     <p class="muted" style="margin:0">سطر لكل عطل، اللون من كلام الميكانيكي، السعر من جدول الأسعار مش من النص، الأخضر مش بيتحاسب، مفيش موافقة قبل العميل، الموافقة بتجمع، الرفض بيعمل متابعة بعد ٣٠ يوم، تنبيه بعد ٤٥ دقيقة، ومفيش تنبيه تاني بعده، وموافقة المستشار فوق ٥٠٠، وكلام عام مش عطل، وقطعة مش معروفة مش بتتسعّر بصفر، والتكرار بيظهر مرة واحدة.</p>
   </div>
-</div>
+</main>
 
 <script>
 var RED=["worn","leaking","leak","cracked","crack","broken","failed","unsafe","dangerous","metal on metal","no tread","burst","overheating","smoke"];
