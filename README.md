@@ -4,6 +4,8 @@ A technician talks for twenty seconds on the lift. This turns that into one line
 
 **Demo:** https://mohamed-oda245.github.io/voice-estimate/ press the button, edit the transcript, approve lines, watch the advisor rule fire above 500. Invented numbers, labelled as invented on the page.
 
+![The demo page: a technician's note, the parsed lines and the advisor rule](voice-estimate-demo.png)
+
 ## What is here and what is not
 
 The honest split matters more than the demo.
